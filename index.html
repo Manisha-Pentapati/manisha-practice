@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Color Generator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f2f2f2;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .container {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+      text-align: center;
+      width: 300px;
+    }
+
+    .color-box {
+      height: 150px;
+      width: 100%;
+      border-radius: 8px;
+      border: 2px solid #ddd;
+      margin-bottom: 20px;
+      background-color: #ffffff; /* initial color */
+      transition: background-color 0.3s;
+    }
+
+    #colorCode {
+      font-size: 18px;
+      margin: 10px 0;
+      color: #333;
+    }
+
+    button {
+      padding: 10px 20px;
+      background-color: #333;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    button:hover {
+      background-color: #555;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h2>🎨 Color Generator</h2>
+
+    <div class="color-box" id="colorBox"></div>
+
+    <p>Hex Code:</p>
+    <h3 id="colorCode">#FFFFFF</h3>
+
+    <button onclick="generateColor()">Generate Color</button>
+  </div>
+
+  <script>
+    function generateColor() {
+    const color = "#" + Math.floor(Math.random() * 16777215).toString(16).padStart(6, '0');
+    
+    // Fill the color box with the new color
+    const box = document.getElementById("colorBox");
+    box.style.backgroundColor = color;
+  
+    // Update the hex code text
+    document.getElementById("colorCode").textContent = color.toUpperCase();
+  }
+  </script>
+
+</body>
+</html>
